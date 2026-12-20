@@ -1,0 +1,452 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #080808;
+  --bg-surface: #111111;
+  --bg-surface-elevated: #171717;
+  --bg-surface-hover: #1e1c16;
+  --gold-primary: #d9ad45;
+  --gold-bright: #f2d27d;
+  --gold-deep: #9d721f;
+  --gold-border: rgba(217, 173, 69, 0.28);
+  --gold-border-strong: rgba(217, 173, 69, 0.58);
+  --gold-glow: rgba(217, 173, 69, 0.14);
+  --text-primary: #ffffff;
+  --text-secondary: #cfcfcf;
+  --text-muted: #a6a6a6;
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.1);
+  --success: #4ade80;
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-accent: "Cinzel", Georgia, serif;
+}
+
+@theme inline {
+  --color-obsidian: #080808;
+  --color-surface: #111111;
+  --color-elevated: #171717;
+  --color-gold: #d9ad45;
+  --color-gold-bright: #f2d27d;
+  --color-gold-deep: #9d721f;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-serif: var(--font-accent);
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+}
+
+/* Luxury Metallic Gold Typography & Buttons */
+.text-gold-gradient {
+  background: linear-gradient(125deg, #f7e1a0 0%, #d9ad45 45%, #b38424 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (forced-colors: active) {
+  .text-gold-gradient {
+    background: none;
+    color: Highlight;
+  }
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #f3d685 0%, #d9ad45 48%, #a97c21 100%);
+  color: #080808;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(243, 214, 133, 0.55);
+  border-radius: 0.625rem;
+  min-height: 46px;
+  padding: 0.65rem 1.35rem;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 8px 28px rgba(217, 173, 69, 0.26);
+}
+
+.btn-gold:active {
+  transform: scale(0.985);
+}
+
+.btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(217, 173, 69, 0.05);
+  color: #f3d685;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--gold-border-strong);
+  border-radius: 0.625rem;
+  min-height: 46px;
+  padding: 0.65rem 1.35rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-outline-gold:hover {
+  background: rgba(217, 173, 69, 0.14);
+  border-color: #f2d27d;
+  color: #ffffff;
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #25d366 0%, #1da851 100%);
+  color: #04170b;
+  font-weight: 700;
+  border: 1px solid rgba(37, 211, 102, 0.45);
+  border-radius: 0.625rem;
+  min-height: 46px;
+  padding: 0.65rem 1.35rem;
+  transition: filter 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-whatsapp:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 8px 26px rgba(37, 211, 102, 0.25);
+}
+
+/* Cards & Surfaces */
+.luxury-card {
+  background: linear-gradient(165deg, rgba(24, 23, 20, 0.96) 0%, rgba(14, 14, 14, 0.98) 100%);
+  border: 1px solid rgba(217, 173, 69, 0.22);
+  border-radius: 1rem;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.luxury-card:hover {
+  border-color: rgba(217, 173, 69, 0.5);
+  box-shadow: 0 18px 40px -20px rgba(217, 173, 69, 0.22);
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(217, 173, 69, 0.55) 50%,
+    transparent 100%
+  );
+}
+
+/* Car image studio grade overlay so all 15 cars look cohesive in deep obsidian */
+.car-photo-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: #0d0d0d;
+  aspect-ratio: 16 / 10;
+}
+
+.car-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.05) saturate(0.96) brightness(0.95);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.luxury-card:hover .car-photo-frame img {
+  transform: scale(1.045);
+  filter: contrast(1.08) saturate(1.02) brightness(1);
+}
+
+.car-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8, 8, 8, 0.16) 0%, transparent 38%, rgba(12, 11, 9, 0.72) 100%),
+    radial-gradient(ellipse at top right, rgba(217, 173, 69, 0.1), transparent 60%);
+  pointer-events: none;
+}
+
+/* Subtle hero entrance animation respecting prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-up {
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-fade-up-delay {
+    animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tabular numerals for crisp INR pricing */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus indicators */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #f2d27d;
+  outline-offset: 2px;
+}
+
+/* Accessible Form Controls */
+.rentzo-input {
+  width: 100%;
+  min-height: 48px;
+  font: inherit;
+  font-size: max(1rem, 1em);
+  color: #ffffff;
+  background-color: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0.625rem;
+  padding: 0.7rem 0.9rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.rentzo-input:hover {
+  border-color: rgba(217, 173, 69, 0.55);
+}
+
+.rentzo-input:focus-visible {
+  border-color: #f2d27d;
+  background-color: #191814;
+  outline: 2px solid #f2d27d;
+  outline-offset: 1px;
+}
+
+.rentzo-input::placeholder {
+  color: #8c8c8c;
+}
+
+/* Validate only after user interaction (:user-invalid) */
+.rentzo-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--danger);
+  background-color: rgba(248, 113, 113, 0.08);
+}
+
+.rentzo-field-error {
+  display: none;
+  color: #fca5a5;
+  font-size: 0.875rem;
+  margin-top: 0.35rem;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.rentzo-input:is(:user-invalid, .user-invalid-fallback) + .rentzo-field-error {
+  display: flex;
+}
+
+.rentzo-input:user-valid {
+  border-color: rgba(74, 222, 128, 0.55);
+}
+
+/* Responsive Data Table (@container stacked card mode per Modern Web Guidance) */
+.pricing-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border: 1px solid var(--gold-border);
+  border-radius: 1rem;
+  background: #101010;
+}
+
+.pricing-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.pricing-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, #1b1811 0%, #15130e 100%);
+}
+
+.pricing-table thead th {
+  padding: 1rem 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #f2d27d;
+  border-bottom: 1px solid var(--gold-border);
+  white-space: nowrap;
+}
+
+.pricing-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: #101010;
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pricing-table tbody td {
+  padding: 1rem 1.25rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  vertical-align: middle;
+}
+
+.pricing-table tbody tr:hover th,
+.pricing-table tbody tr:hover td {
+  background: rgba(217, 173, 69, 0.06);
+}
+
+@container (width < 680px) {
+  .pricing-table,
+  .pricing-table thead,
+  .pricing-table tbody,
+  .pricing-table tr,
+  .pricing-table th,
+  .pricing-table td {
+    display: block;
+  }
+
+  .pricing-table thead {
+    display: none;
+  }
+
+  .pricing-table tbody tr {
+    margin: 0.85rem;
+    border: 1px solid rgba(217, 173, 69, 0.25);
+    border-radius: 0.75rem;
+    background: #141414;
+    overflow: hidden;
+  }
+
+  .pricing-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #1a1711;
+    border-bottom: 1px solid rgba(217, 173, 69, 0.2);
+  }
+
+  .pricing-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .pricing-table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .pricing-table tbody td::before {
+    content: attr(data-label);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #d9ad45;
+  }
+}
+
+/* Native <dialog> modal rules (per Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  background: #121212;
+  color: #ffffff;
+  border: 1px solid var(--gold-border-strong);
+  border-radius: 1rem;
+  padding: 0;
+  max-width: min(560px, calc(100vw - 2rem));
+  width: 100%;
+  margin: auto;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Canonical visually hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Mobile drawer dialog */
+dialog.nav-drawer:modal {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: min(320px, 86vw);
+  border-radius: 0;
+  border-left: 1px solid var(--gold-border-strong);
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.nav-drawer[open] {
+    animation: slideInRight 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
