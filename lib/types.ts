@@ -111,6 +111,7 @@ export interface AppStoreData {
   cars: Car[];
   settings: SiteSettings;
   bookings: BookingEnquiry[];
+  fleetSeedVersion?: number;
 }
 
 export interface PublicSiteData {

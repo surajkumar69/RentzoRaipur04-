@@ -1,4 +1,10 @@
-import { createDefaultStoreData, DEFAULT_SETTINGS } from "./default-data";
+import {
+  createDefaultStoreData,
+  CURRENT_FLEET_SEED_VERSION,
+  DEFAULT_CARS,
+  DEFAULT_SETTINGS,
+  FLEET_SEED_V2_CAR_IDS,
+} from "./default-data";
 import type { AppStoreData, BookingEnquiry, Car, PublicSiteData, SiteSettings } from "./types";
 
 const KV_KEY = "rentzo:site-store:v1";
@@ -40,10 +46,32 @@ export async function readStore(): Promise<AppStoreData> {
       if (typeof raw === "string" && raw.length > 2) {
         const parsed = JSON.parse(raw) as Partial<AppStoreData>;
         if (Array.isArray(parsed.cars) && parsed.settings && Array.isArray(parsed.bookings)) {
+          let dirty = false;
           if (!parsed.settings.packages.pickupDrop && DEFAULT_SETTINGS.packages.pickupDrop) {
             parsed.settings.packages.pickupDrop = { ...DEFAULT_SETTINGS.packages.pickupDrop };
+            dirty = true;
           }
-          return parsed as AppStoreData;
+          if ((parsed.fleetSeedVersion ?? 1) < CURRENT_FLEET_SEED_VERSION) {
+            const existingIds = new Set(parsed.cars.map((c) => c.id));
+            const existingSlugs = new Set(parsed.cars.map((c) => c.slug));
+            for (const id of FLEET_SEED_V2_CAR_IDS) {
+              const seedCar = DEFAULT_CARS.find((c) => c.id === id);
+              if (seedCar && !existingIds.has(seedCar.id) && !existingSlugs.has(seedCar.slug)) {
+                parsed.cars.push({ ...seedCar });
+              }
+            }
+            parsed.fleetSeedVersion = CURRENT_FLEET_SEED_VERSION;
+            dirty = true;
+          }
+          const storeData = parsed as AppStoreData;
+          if (dirty) {
+            try {
+              await kv.put(KV_KEY, JSON.stringify(storeData));
+            } catch (err) {
+              console.error(JSON.stringify({ event: "kv_migrate_error", error: String(err) }));
+            }
+          }
+          return storeData;
         }
       }
     } catch (err) {

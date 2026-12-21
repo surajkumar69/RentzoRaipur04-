@@ -13,7 +13,9 @@ export default async function HomePage() {
   const { cars, settings } = await getPublicSiteData();
   const { business, packages, documents } = settings;
 
-  const featuredCars = cars.filter((c) => c.featured).slice(0, 6);
+  const newArrivalCars = cars.filter((c) => c.badge?.toLowerCase().includes("new"));
+  const newArrivalIds = new Set(newArrivalCars.map((c) => c.id));
+  const featuredCars = cars.filter((c) => c.featured && !newArrivalIds.has(c.id)).slice(0, 6);
   const waHref = buildWhatsAppUrl(
     business.whatsappNumber,
     `Hello ${business.businessName}, I would like to book a self-drive car in Raipur.`
@@ -135,6 +137,47 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* NEW ARRIVALS */}
+      {newArrivalCars.length > 0 && (
+        <section className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p
+                className="text-xs font-bold uppercase tracking-[0.26em] text-[#d9ad45]"
+                style={{ fontFamily: "var(--font-accent)" }}
+              >
+                Just Added
+              </p>
+              <h2
+                className="mt-2 text-3xl font-extrabold tracking-tight text-gold-gradient sm:text-4xl"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                New Arrivals
+              </h2>
+              <p className="mt-2 max-w-xl text-sm text-[#cfcfcf] sm:text-base">
+                Fresh additions to our top-model SUV lineup in Raipur — available for 12-hour and
+                24-hour self-drive bookings.
+              </p>
+            </div>
+            <Link href="/cars" className="btn-outline-gold shrink-0">
+              Browse Full Fleet
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {newArrivalCars.map((car) => (
+              <CarCard
+                key={car.id}
+                car={car}
+                packages={packages}
+                whatsappNumber={business.whatsappNumber}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* FEATURED FLEET */}
       <section className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">

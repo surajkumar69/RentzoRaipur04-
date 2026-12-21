@@ -284,7 +284,7 @@ export const DEFAULT_CARS: Car[] = [
     seats: 7,
     transmission: "Manual / Automatic",
     fuel: "Diesel",
-    badge: "Top Model",
+    badge: "New Arrival",
     featured: true,
     available: true,
     sortOrder: 16,
@@ -302,8 +302,8 @@ export const DEFAULT_CARS: Car[] = [
     seats: 5,
     transmission: "Manual / Automatic",
     fuel: "Petrol",
-    badge: "Top Model",
-    featured: false,
+    badge: "New Arrival",
+    featured: true,
     available: true,
     sortOrder: 17,
   },
@@ -320,12 +320,20 @@ export const DEFAULT_CARS: Car[] = [
     seats: 5,
     transmission: "Manual / Automatic",
     fuel: "Petrol",
-    badge: "Top Model",
-    featured: false,
+    badge: "New Arrival",
+    featured: true,
     available: true,
     sortOrder: 18,
   },
 ];
+
+export const CURRENT_FLEET_SEED_VERSION = 2;
+
+export const FLEET_SEED_V2_CAR_IDS = [
+  "car-mahindra-scorpio-n",
+  "car-kia-sonet",
+  "car-hyundai-venue",
+] as const;
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   business: {
@@ -481,5 +489,6 @@ export function createDefaultStoreData(): AppStoreData {
     cars: DEFAULT_CARS.map((car) => ({ ...car })),
     settings: structuredClone(DEFAULT_SETTINGS),
     bookings: [],
+    fleetSeedVersion: CURRENT_FLEET_SEED_VERSION,
   };
 }
