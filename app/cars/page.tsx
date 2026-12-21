@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Our Cars",
   description:
-    "Browse all top-model self-drive rental cars available in Raipur including Hyundai i20, Swift, Baleno, Fronx, Verna, Virtus, Creta, Thar, Seltos, XUV700, Safari Dark, Innova Crysta, Ertiga, Carens and Brezza.",
+    "Browse all top-model self-drive rental cars available in Raipur including Hyundai i20, Swift, Baleno, Fronx, Verna, Virtus, Creta, Thar, Seltos, XUV700, Safari Dark, Innova Crysta, Ertiga, Carens, Brezza, Scorpio N, Sonet and Venue.",
 };
 
 export default async function CarsPage() {
