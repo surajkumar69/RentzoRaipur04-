@@ -60,6 +60,11 @@ export async function readStore(): Promise<AppStoreData> {
                 parsed.cars.push({ ...seedCar });
               }
             }
+            for (const car of parsed.cars) {
+              if (car.id === "car-hyundai-i20" && car.image === "/images/cars/hyundai-i20.png") {
+                car.image = "/images/cars/hyundai-i20.jpg";
+              }
+            }
             parsed.fleetSeedVersion = CURRENT_FLEET_SEED_VERSION;
             dirty = true;
           }

@@ -9,8 +9,8 @@ export const DEFAULT_CARS: Car[] = [
     price12h: 1800,
     price24h: 2500,
     priceOnRequest: false,
-    image: "/images/cars/hyundai-i20.png",
-    imageAlt: "Hyundai i20 premium hatchback front three-quarter view",
+    image: "/images/cars/hyundai-i20.jpg",
+    imageAlt: "Hyundai i20 Fiery Red dual-tone hatchback studio shot",
     seats: 5,
     transmission: "Manual / Automatic",
     fuel: "Petrol",
@@ -28,7 +28,7 @@ export const DEFAULT_CARS: Car[] = [
     price24h: 2300,
     priceOnRequest: false,
     image: "/images/cars/maruti-swift.jpg",
-    imageAlt: "Maruti Swift compact hatchback front three-quarter view",
+    imageAlt: "Maruti Swift Magma Grey hatchback studio shot",
     seats: 5,
     transmission: "Manual / Automatic",
     fuel: "Petrol",
@@ -64,7 +64,7 @@ export const DEFAULT_CARS: Car[] = [
     price24h: 2500,
     priceOnRequest: false,
     image: "/images/cars/maruti-fronx.jpg",
-    imageAlt: "Maruti Fronx crossover hatchback front three-quarter view",
+    imageAlt: "Maruti Fronx Splendid Silver dual-tone crossover studio shot",
     seats: 5,
     transmission: "Manual / Automatic",
     fuel: "Petrol",
@@ -100,7 +100,7 @@ export const DEFAULT_CARS: Car[] = [
     price24h: 4000,
     priceOnRequest: false,
     image: "/images/cars/vw-virtus.jpg",
-    imageAlt: "Volkswagen Virtus sedan front three-quarter view",
+    imageAlt: "Volkswagen Virtus Reflex Silver sedan studio shot",
     seats: 5,
     transmission: "Manual / Automatic",
     fuel: "Petrol",
@@ -136,7 +136,7 @@ export const DEFAULT_CARS: Car[] = [
     price24h: 4500,
     priceOnRequest: false,
     image: "/images/cars/mahindra-thar.jpg",
-    imageAlt: "Mahindra Thar black 4x4 SUV parked by the coast",
+    imageAlt: "Mahindra Thar Napoli Black 4x4 hardtop SUV studio shot",
     seats: 4,
     transmission: "Manual / Automatic",
     fuel: "Diesel",
@@ -327,7 +327,7 @@ export const DEFAULT_CARS: Car[] = [
   },
 ];
 
-export const CURRENT_FLEET_SEED_VERSION = 2;
+export const CURRENT_FLEET_SEED_VERSION = 3;
 
 export const FLEET_SEED_V2_CAR_IDS = [
   "car-mahindra-scorpio-n",
